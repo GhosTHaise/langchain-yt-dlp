@@ -1,7 +1,6 @@
 import sys
 import os
-import pytest
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 from langchain_yt_dlp.youtube_loader import YoutubeLoaderDL
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))

@@ -1,6 +1,6 @@
 from typing import Any, List, Dict
-from langchain.document_loaders.base import BaseLoader
-from langchain.schema import Document
+from langchain_community.document_loaders.base import BaseLoader
+from langchain_core.documents import Document
 from langchain_community.document_loaders.youtube import _parse_video_id
 
 class YoutubeLoaderDL(BaseLoader):
