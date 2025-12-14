@@ -12,9 +12,11 @@ def test_extract_video_id(mock_parse_video_id):
     assert video_id == 'SlPgsBqr4KI'
     mock_parse_video_id.assert_called_once_with(youtube_url)
 
-@patch('yt_dlp.YoutubeDL.extract_info')
-def test_get_video_info(mock_extract_info):
-    mock_extract_info.return_value = {
+@patch('yt_dlp.YoutubeDL', autospec=True)
+def test_get_video_info(mock_youtubedl):
+    mock_instance = mock_youtubedl.return_value
+    mock_instance.__enter__.return_value = mock_instance
+    mock_instance.extract_info.return_value = {
         'title': 'Test Title',
         'description': 'Test Description',
         'upload_date': '20230101',
@@ -24,8 +26,10 @@ def test_get_video_info(mock_extract_info):
         'channel_id': 'TestChannelID',
         'webpage_url': 'https://www.youtube.com/watch?v=SlPgsBqr4KI'
     }
+
     loader = YoutubeLoaderDL(video_id='SlPgsBqr4KI', add_video_info=True)
     video_info = loader._get_video_info()
+
     assert video_info['title'] == 'Test Title'
     assert video_info['description'] == 'Test Description'
     assert video_info['view_count'] == 1000
